@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>山东科技大学 · 三维数字校园 | SDUST 3D Digital Campus</title>
+<style>
+:root{--blue:#123657;--deep:#102e4d;--mint:#92f2db;--edge:clamp(14px,2.5vw,44px);--sh:0 6px 30px #15233128,0 1px 4px #07172321}
+*{box-sizing:border-box}body{font:14px/1.6 'Microsoft YaHei UI','PingFang SC',sans-serif;background:#d6e7ef;color:var(--blue);margin:0;overflow:hidden;user-select:none}
+canvas,#pins,#loading,.shade{position:fixed;inset:0}canvas{outline:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7;vertical-align:middle}
+button{font:inherit;cursor:pointer;border:0;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:8px;background:transparent;color:inherit;transition:background .2s,color .2s}button:focus-visible{outline:3px solid #5ededb;outline-offset:2px}
+button:hover{background:#e2edf1;color:#104870}
+[hidden]{display:none!important}.shade{pointer-events:none;background:linear-gradient(#07253e4f,transparent 21%,transparent 78%,#061d323d)}
+header,.bar,.tools,.dock,#places,#detailCard,footer{position:fixed;display:flex;align-items:center}header{top:var(--edge);left:var(--edge);gap:14px;color:white;filter:drop-shadow(0 2px 6px #081c2d80);pointer-events:none}
+#brand{width:49px;height:49px;stroke-width:1.65}h1{font-size:clamp(18px,1.65vw,30px);letter-spacing:.055em;margin:0;font-weight:650;line-height:1.33}header small{font:500 10px/1.8 Arial;letter-spacing:.24em;opacity:.95}
+.bar,.tools,.dock,#places,#detailCard,dialog{background:#fffffff2;backdrop-filter:blur(15px);box-shadow:var(--sh);border:1px solid #ffffffa3}
+.bar{right:var(--edge);top:var(--edge);border-radius:13px;padding:4px;gap:3px}.bar button,.tools button{width:40px;height:40px;border-radius:9px}
+.bar button.on,.tools button.on{background:var(--blue);color:white}
+#tour{width:auto;padding:0 14px;font-weight:600}#tour svg{width:16px}#tour.on{color:var(--mint)}
+.tools{right:var(--edge);top:50%;transform:translateY(-50%);flex-direction:column;padding:4px;gap:3px;border-radius:15px}.sep{height:1px;background:#14375f22;width:27px;margin:2px auto}
+#compass{height:58px;flex-direction:column;gap:0;font:600 10px/1.1 Arial}
+#needle{height:34px;width:34px;stroke:none}
+.dock{bottom:var(--edge);left:50%;transform:translateX(-50%);border-radius:17px;padding:6px;white-space:nowrap;gap:3px}
+.dock button{padding:0 19px;height:46px;border-radius:12px;font-weight:550}.dock .on,#menu[aria-expanded=true]{color:white;background:var(--blue)}
+.dock button svg{width:18px}.dock button.on svg{color:var(--mint)}.vline{height:19px;width:1px;background:#09264622;margin:0 4px}
+#pins{pointer-events:none;overflow:hidden}
+.pin{position:absolute;top:0;left:0;pointer-events:auto;display:flex;white-space:nowrap;line-height:28px;letter-spacing:.04em;font-size:12px;font-weight:550;color:#fff;background:#0f304bea;border-radius:7px;padding:0 11px;margin-top:-24px;box-shadow:0 2px 7px #0a1d363d;border:1px solid #ffffff77}
+.pin:before,.pin:after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);background:#fff}.pin:before{height:21px;width:1px}.pin:after{margin-top:18px;width:6px;height:6px;border-radius:50%;border:2px solid white;background:#09b69d;box-shadow:0 0 0 4px #43cfb95c,0 1px 6px #0a1d3644}
+.pin:hover{color:#103453;background:white}.pin[data-i="4"]{background:#fff;color:#13314c}
+#places{width:min(436px,calc(100vw - 28px));max-height:61vh;overflow:auto;bottom:calc(var(--edge) + 72px);left:50%;transform:translateX(-50%);flex-direction:column;padding:18px 20px 20px;align-items:stretch;border-radius:19px}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#list button{border-radius:8px;font-size:13px;height:37px;background:#edf2f6}#list .on,#list button:hover{background:var(--blue);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.row button,#clear{width:32px;height:32px;border-radius:50%}
+h2{margin:0;font-size:17px}#detailCard{left:var(--edge);bottom:calc(var(--edge) + 80px);max-width:min(330px,75vw);padding:16px 40px 17px 19px;display:block;border-radius:15px}#clear{position:absolute;right:9px;top:10px}
+#detail{margin:5px 0 0;color:#4e6677;font-size:13px;line-height:1.7}footer{right:var(--edge);bottom:4px;color:white;font-size:10px;text-shadow:0 1px 2px #102738}footer a{color:inherit;text-decoration:none}
+dialog{width:min(440px,94vw);padding:22px 26px;border-radius:20px;color:var(--blue);user-select:text;font-size:14px}dialog p{line-height:1.95;margin:12px 0}dialog::backdrop{background:#08213777;backdrop-filter:blur(4px)}dialog small{display:block;opacity:.85}dialog a{color:#137680}
+#loading{background:linear-gradient(135deg,#e6f1f6,#bddadb);display:grid;place-content:center;justify-items:center;text-align:center;z-index:15}#loading div{height:3px;width:200px;background:#18395d1c;overflow:hidden;margin:23px 0 14px;border-radius:6px}#loading div:before{display:block;content:'';width:50%;height:100%;background:#1f777c;animation:slide 1.1s infinite alternate ease-in-out}@keyframes slide{to{transform:translateX(100%)}}
+#loading b{font-size:23px;letter-spacing:.08em}#loading small{letter-spacing:.16em}
+@media(max-width:830px){.dock button{padding:0 12px;font-size:13px}.dock{bottom:22px}.dock .wide{display:none}#detailCard{bottom:94px}header small{font-size:8px}.bar button{width:34px;height:34px}.bar{gap:0}#tour{font-size:0;padding:0;gap:0;width:34px}#brand{width:34px;height:34px}header{gap:8px}#places{bottom:94px}}
+@media(max-width:620px){.dock .med{display:none}.bar{top:74px}.bar #full{display:none}.dock button{padding:0 10px;height:42px}.dock{gap:0;border-radius:14px;padding:4px}.dock button svg{width:16px}.tools{right:12px;padding:3px}.tools button{width:35px;height:37px}#list button{font-size:12px}header{top:18px}.pin{font-size:11px}.pin:before{height:16px}.pin:after{margin-top:12px}}
+@media(max-width:390px){.dock button{padding:0 8px;font-size:12px}.vline{margin:0 1px}}
+@media(max-height:510px){.tools{top:54%;gap:0}.tools button{height:30px}#compass{height:46px}#detailCard{display:none}.bar{top:10px}.dock{bottom:18px}#places{bottom:80px}}
+#walk{padding:0 17px;width:auto;background:#0d595a;color:white;font-weight:600}#walk svg{color:#b0f8da}#walk:hover{background:#0c464b}
+#walker,.walking header,.walking .bar,.walking .dock,.walking .tools,.walking #detailCard,.walking #pins{display:none}
+.walking #walker{display:block}.walking .shade{background:linear-gradient(#0a23433d,transparent 20%,transparent 77%,#0d223a44)}
+.walking #cv{cursor:move}.walking #places{z-index:5}
+#where,.walkbar,#radarButton,#stick,#walkTips,#walkMessage{position:fixed}
+#where,.walkbar,#walkTips,#walkMessage{box-shadow:var(--sh);backdrop-filter:blur(14px)}
+#where{top:var(--edge);left:var(--edge);padding:11px 17px;background:#06283eda;border:1px solid #ffffff2e;border-radius:16px;color:#fff;pointer-events:none}
+#where small{display:flex;align-items:center;font-size:11px;letter-spacing:.08em;color:#d0f2ed;gap:7px}#where svg{width:16px;height:16px}
+#nearby{font-size:17px;letter-spacing:.03em;display:block;font-weight:600;margin-top:1px}#walked{font-weight:550}
+.walkbar{bottom:max(23px,var(--edge));left:50%;transform:translateX(-50%);background:#fffefcf2;color:var(--blue);border-radius:16px;padding:5px;display:flex;gap:3px}
+.walkbar button{white-space:nowrap;font-weight:600;border-radius:12px;height:43px;padding:0 15px}
+.walkbar #leaveWalk{color:#fff;background:var(--deep)}#jog[aria-pressed=true],#chooser[aria-expanded=true]{color:white;background:#106c65}
+#radarButton{top:var(--edge);right:var(--edge);width:150px;height:150px;background:#d7e8d4;border:4px solid #fffffff5;border-radius:50%;box-shadow:var(--sh)}
+#radar{width:100%;height:100%;border-radius:50%;position:static;cursor:pointer}
+#radarButton span{position:absolute;bottom:-6px;display:flex;align-items:center;justify-content:center;border-radius:20px;gap:6px;background:#06283ee8;color:white;padding:3px 12px;font-size:12px}
+#radarButton svg{width:14px;height:14px}
+#walkAtlas{width:min(1100px,96vw);padding:19px}#atlas{position:static;width:100%;border-radius:10px;cursor:crosshair;touch-action:manipulation}
+#walkAtlas small{margin-top:9px}#atlasClose{background:#edf2f6}
+#stick{width:132px;height:132px;left:max(24px,4vw);bottom:max(32px,6vh);background:radial-gradient(#112b3e69,#081f304d);border:1.5px solid #ffffffa8;border-radius:100%;touch-action:none;cursor:move;box-shadow:0 4px 21px #10253533}
+#stick:before{content:'';position:absolute;inset:19%;border:1px solid #ffffff50;border-radius:100%}
+#stick svg{position:absolute;width:100%;height:100%;color:white;stroke-width:2.3;opacity:.85}
+#nub{display:block;width:39%;height:39%;border-radius:50%;background:#fffffff0;box-shadow:0 4px 14px #10253544}
+#walkTips,#walkMessage{left:50%;transform:translateX(-50%);padding:8px 17px;background:#0e293edb;border-radius:12px;border:1px solid #ffffff38;color:white;font-size:13px;white-space:nowrap;pointer-events:none}
+#walkTips{bottom:calc(max(23px,var(--edge)) + 65px)}#walkMessage{top:28%}#walkMessage:empty{display:none}#walkTips i{font-style:normal;color:#abebd9;font-weight:600}
+.touchOnly{display:none}#walkTips span{padding:0 6px}
+@media(max-width:960px){#tour{font-size:0;gap:0;padding:0;width:35px}.walkbar button{padding:0 10px;font-size:13px}}
+@media(max-width:760px),(pointer:coarse){.touchOnly{display:inline}.mouseOnly{display:none}}
+@media(max-width:760px){#stick{bottom:112px;width:116px;height:116px;left:21px}#walk{padding:0 11px;gap:4px;font-size:13px}#where{padding:9px 12px;border-radius:13px}#nearby{font-size:15px}#where small{font-size:10px}#radarButton{width:105px;height:105px;border-width:3px}#radarButton span{font-size:11px;padding:3px 8px}
+.walkbar{bottom:max(22px,env(safe-area-inset-bottom));padding:4px}.walkbar button{gap:4px;padding:0 9px;font-size:12px}.walkbar svg{width:17px}
+#walkTips{bottom:auto;top:calc(128px + var(--edge));font-size:12px}#walkMessage{top:44%}.walking #places{bottom:86px}}
+@media(max-width:370px){.walkbar button{padding:0 7px}.walkbar svg{width:15px}#leaveWalk svg{display:none}}
+@media(max-height:510px){#radarButton{width:87px;height:87px}#stick{bottom:27px;left:15px;width:95px;height:95px}#walkTips{display:none}#where{top:12px}#nearby{font-size:14px}.walking #places{bottom:80px}.walkbar{bottom:18px}}
+#atlasBox{border-radius:10px;overflow:auto;overscroll-behavior:contain;max-height:65vh}
+#atlasBox #atlas{display:block;min-width:940px}
+#axisWalk[aria-pressed=true]{color:white;background:#106c65}
+@media(max-width:500px){#chooser svg,#jog svg{display:none}.walkbar button{padding:0 10px}}
+@media(max-width:375px){.walkbar button{padding:0 7px}#leaveWalk svg{display:none}}
+@media(max-width:335px){.walkbar button{padding:0 5px}}
+@media(max-height:490px){#atlasBox{max-height:54vh}#walkAtlas{padding:11px}}
+</style></head>
+<body>
+<svg style="display:none"><defs>
+<symbol id="foot" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M5 12l2-3 5-2 3 5 4 1m-7-6-2 8 5 3 1 4m-6-7-2 4-4 2" stroke-width="2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 4V20M17 4V20" stroke-width="4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol></defs></svg>
+<canvas id="cv" aria-label="山东科技大学青岛校区三维场景"></canvas><div class="shade"></div><div id="pins"></div>
+<header><svg id="brand" viewBox="0 0 50 50"><circle cx="25" cy="25" r="23"/><circle cx="25" cy="25" r="19.6" opacity=".65"/><path d="M11 30h28M12 33h26M15 30V19h20v11M13 18l12-5 12 5zM19 22v5m12-5v5m-8 3V20h4v10M18 36h14"/></svg><div><h1>山东科技大学 · 三维数字校园</h1><small>SDUST 3D DIGITAL CAMPUS &nbsp; / &nbsp; QINGDAO</small></div></header>
+<div class="bar"><button id="tour" title="自动导览" aria-label="自动导览"><svg><use href="#play" id="playicon"/></svg>自动导览</button><span class="vline"></span><button id="tags" class="on" title="地标标注" aria-label="地标标注"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></button><button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button><button id="info" title="操作与资料" aria-label="操作与资料"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg></button></div>
+<div id="walker">
+<div id="where"><small><svg><use href="#foot"/></svg>第一视角　已走 <b id="walked">0 m</b></small><b id="nearby"></b></div>
+<button id="radarButton" title="展开校园地图，点击空地前往 (M)" aria-label="展开校园地图"><canvas id="radar" width="312" height="312"></canvas><span><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>地图</span></button>
+<button id="stick" aria-label="移动摇杆"><svg viewBox="0 0 108 108"><path d="M49 12l5-5 5 5 M49 96l5 5 5-5 M12 49l-5 5 5 5 M96 49l5 5-5 5"/></svg><span id="nub"></span></button>
+<div id="walkTips"><span class="mouseOnly"><i>WASD</i> 移动　拖动转头　<i>Shift</i> 快跑　<i>M</i> 地图</span><span class="touchOnly">左侧摇杆移动，拖动画面转头</span></div>
+<div id="walkMessage" role="status"></div>
+<nav class="walkbar"><button id="leaveWalk"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></svg>返回全景</button><button id="chooser" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>换地点</button><button id="jog" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m9-14 7 7-7 7"/></svg><span id="jogLabel">快跑</span></button><button id="walkHelp" aria-label="漫游操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8Q12 12 12 14m0 3v.1"/></svg></button></nav>
+</div>
+<dialog id="walkAtlas"><div class="row"><h2>选择漫游位置</h2><button id="atlasClose" aria-label="关闭地图"><svg><use href="#x"/></svg></button></div><div id="atlasBox"><canvas id="atlas" width="1480" height="600" aria-label="选择落脚点"></canvas></div><small id="atlasHint">点选道路或空地，在此处继续步行</small></dialog>
+<aside class="tools">
+<button id="compass" title="正北朝上" aria-label="正北朝上">N<svg id="needle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" stroke="#c4d0da"/><path fill="#de6858" d="M16 3L21 18 16 15 11 18Z"/><path fill="#174567" d="M16 29L21 16 16 19 11 16Z"/></svg></button>
+<div class="sep"></div><button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></svg></button><button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M4 12H20"/></svg></button><div class="sep"></div><button data-i="20" title="全域俯视" aria-label="全域俯视"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button></aside>
+<div id="detailCard" hidden><button id="clear" aria-label="返回校园全景"><svg><use href="#x"/></svg></button><h2 id="name"></h2><p id="detail"></p></div>
+<section id="places" hidden><div class="row"><h2>校园地标</h2><button id="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div><div id="list"><button data-i="21">校园中轴</button></div></section>
+<nav class="dock"><button data-i="0"><svg viewBox="0 0 24 24"><path d="M2 8L12 3 22 8 12 13Z M2 12L12 17 22 12 M2 16L12 21 22 16"/></svg>校园全景</button><button class="med" data-i="21">中轴线</button><button data-i="1">正门</button><button class="med" data-i="2">泰山广场</button><button data-i="4">图书馆</button><button data-i="5">砚湖</button><button class="wide" data-i="6">笔架山</button><span class="vline"></span><button id="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 5H8V9H4Z M15 5H19V9H15Z M4 15H8V19H4Z M15 15H19V19H15Z"/></svg>地标</button></nav>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></footer>
+<dialog id="about"><div class="row"><h2>青岛校区 · 操作与资料</h2><button id="dismiss" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+<p>左键拖动旋转，右键拖动平移，滚轮缩放。触屏可单指旋转、双指缩放或平移。选择地标可飞往对应视角，按 Home 键返回全景。</p>
+<p><b>第一视角</b>　按 F 切换视角，WASD 或左侧摇杆移动，拖动画面转头。双击画面可锁定鼠标，按 Esc 释放。按住 Shift 快跑，方向键移动或转向，Q / E 低头或抬头，滚轮调整视野。M 打开地图，R 回到所选地标。</p>
+<p>点「走中轴」可从正门一路走到图书馆。途中可自由转头，使用摇杆或移动键即可接管。左上角显示已走里程和到地标中心的直线距离。</p>
+<p>眼高 1.66 米，模型 1 单位表示 1 米。按公开地图及照片重建室外空间，楼位、立面、树木和地形含估算，未经过全校实测。地面与天空使用 <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> 通用素材。</p>
+<small>参考了<a href="https://www.sdust.edu.cn/info/1038/23802.htm" target="_blank">校方景观介绍</a>、<a href="https://www.sdust.edu.cn/info/1415/24659.htm" target="_blank">校园建筑影像</a>、<a href="https://yyl.sdust.edu.cn/" target="_blank">校园云游览目录</a>和 Esri World Imagery。地图数据来自 <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap 贡献者（ODbL）</a>。外部参考链接需联网。</small></dialog>
+<div id="loading"><b>山东科技大学</b><div></div><small id="status">青岛校区 · 三维场景加载中</small></div>
+<img hidden id="streetplan" src="data:image/png;base64,@@MAP@@">@@TEXTURES@@
+<script>
+window.addEventListener('error',function(e){const hint=document.getElementById('status');if(hint&&!document.getElementById('loading').hidden)hint.textContent='请使用支持 WebGL 2 的 Chrome 或 Edge，并开启硬件加速。'})
+</script>
+<img hidden id="ao"  src="data:image/jpeg;base64,@@AO@@"><script id="model" type="application/octet-stream">@@MODEL@@</script><script>@@JS@@</script>
+<!-- @@LICENSE@@ -->
+</body></html>
